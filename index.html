@@ -257,15 +257,16 @@ async function submitOnlinePayment() {
 }
 
 window.onload = () => {
-  const sName = params.get('sname') || "I SMILE TECH";
-  const sPhone = params.get('sphone') || "01278922019";
-  const vCash = params.get('vcash') || "01015960391";
-  const iPay = params.get('ipay') || "01278922019";
+  const sName = params.get('sname') || "أقساطي PRO";
+  const sPhone = params.get('sphone') || "";
+  const vCash = params.get('vcash') || "";
+  const iPay = params.get('ipay') || "";
 
   document.getElementById('storeTitle').innerText = "🏪 " + sName;
   document.getElementById('storeSub').innerText = "بوابة متابعة وسداد الأقساط الذكية 📞 " + sPhone;
-  const walletHtml = `💳 <b>أرقام التحويل المعتمدة بالمعرض:</b><br/>📱 فودافون كاش: <b style="color:#10b981;">${vCash}</b> | 🏦 إنستاباي: <b style="color:#f59e0b;">${iPay}</b>`;
-  document.getElementById('payInfoBox').innerHTML = walletHtml;
+const walletHtml = (vCash || iPay)
+    ? `💳 <b>أرقام التحويل المعتمدة بالمعرض:</b><br/>${vCash ? `📱 فودافون كاش: <b style="color:#10b981;">${vCash}</b>` : ''}${vCash && iPay ? ' | ' : ''}${iPay ? `🏦 إنستاباي: <b style="color:#f59e0b;">${iPay}</b>` : ''}`
+    : `💳 <b>تواصل مع المعرض لتأكيد أرقام التحويل.</b>`;  document.getElementById('payInfoBox').innerHTML = walletHtml;
   document.getElementById('modalWalletBox').innerHTML = walletHtml;
 
   if (params.get('id') || params.get('phone')) {
